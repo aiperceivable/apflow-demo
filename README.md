@@ -21,14 +21,14 @@
 
 ---
 
-# apflow-demo
+# FlowVane A2A Demo
 
 A demo A2A server built on FlowVane and APCore Surfaces. It adds browser sessions, user activity tracking and administrative user endpoints to the FlowVane A2A service.
 
 ## Requirements
 
 - Python 3.11 or newer
-- A sibling FlowVane 0.25.0 checkout at `../apflow` for local development
+- A sibling FlowVane 0.25.0 checkout at `../flowvane` for local development
 - SQLite, or PostgreSQL with the FlowVane PostgreSQL dependencies
 
 ## Development
@@ -48,7 +48,7 @@ The server listens on port 8000 by default. Call `GET /auth/auto-login` to obtai
 apflow-demo dispatcher
 ```
 
-To run with Docker Compose, create `.env` first and run `docker compose up --build`. The build reads FlowVane from `../apflow` by default. Set `FLOWVANE_CHECKOUT` to use a different checkout.
+To run with Docker Compose, create `.env` first and run `docker compose up --build`. The build reads FlowVane from `../flowvane` by default. Set `FLOWVANE_CHECKOUT` to use a different checkout.
 
 ## Configuration
 

@@ -55,7 +55,7 @@ dev = [
 apflow-demo = "apflow_demo.cli:main"
 
 [tool.uv.sources]
-flowvane = { path = "../apflow" }
+flowvane = { path = "../flowvane" }
 
 [tool.setuptools]
 package-dir = {"" = "src"}

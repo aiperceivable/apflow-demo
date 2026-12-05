@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile
       additional_contexts:
-        flowvane: "${FLOWVANE_CHECKOUT:-../apflow}"
+        flowvane: "${FLOWVANE_CHECKOUT:-../flowvane}"
     ports:
       - "8000:8000"
     # Load environment variables from .env file in project root

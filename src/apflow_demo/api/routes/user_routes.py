@@ -9,7 +9,7 @@ from starlette.responses import JSONResponse
 from typing import Optional
 from apflow_demo.services.user_service import user_tracking_service
 from apflow_demo.utils.jwt_utils import verify_demo_jwt_token
-from apflow.logger import get_logger
+from flowvane.logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -131,7 +131,7 @@ class UserRoutes:
         try:
             from sqlalchemy import select
             from sqlalchemy.sql import desc
-            from apflow.core.storage import create_pooled_session
+            from flowvane.core.storage import create_pooled_session
             from apflow_demo.storage.models import DemoUser
             from sqlalchemy.ext.asyncio import AsyncSession
 

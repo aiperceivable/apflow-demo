@@ -6,7 +6,7 @@ Provides endpoints for authentication-related functionality.
 
 from starlette.requests import Request
 from starlette.responses import JSONResponse
-from apflow.logger import get_logger
+from flowvane.logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -29,7 +29,7 @@ class AuthRoutes:
         5. Returns confirmation that auto-login is enabled
         
         After this call, all subsequent API requests will automatically include the cookie,
-        and apflow's JWT middleware will extract the token from the cookie.
+        and FlowVane's JWT middleware will extract the token from the cookie.
         
         Returns:
             JSONResponse with auto_login_enabled flag

@@ -1,7 +1,11 @@
-def test_demo_server_imports_with_installed_apflow():
-    """The deployment entry point must import against the installed SDK."""
+def test_demo_server_imports_with_installed_flowvane():
+    """The deployment entry point must use the canonical installed SDK."""
+    from importlib.metadata import version
+
+    import flowvane
     from apflow_demo.api.server import create_demo_app
 
+    assert flowvane.__version__ == version("flowvane")
     assert callable(create_demo_app)
 
 
@@ -78,8 +82,8 @@ def test_a2a_create_and_submit_task(tmp_path, monkeypatch):
     from sqlalchemy import create_engine, select
     from sqlalchemy.orm import Session, sessionmaker
     from starlette.testclient import TestClient
-    from apflow.core.execution.dispatch import TaskDispatcher
-    from apflow.core.storage.sqlalchemy.models import TaskDispatch
+    from flowvane.core.execution.dispatch import TaskDispatcher
+    from flowvane.core.storage.sqlalchemy.models import TaskDispatch
     from apflow_demo.api.server import create_demo_app
     from apflow_demo.config.settings import settings
     from apflow_demo.services.user_service import user_tracking_service
@@ -131,7 +135,7 @@ def test_a2a_create_and_submit_task(tmp_path, monkeypatch):
 
 def test_login_tracks_users_and_admin_routes_require_admin(tmp_path, monkeypatch):
     import jwt
-    from apflow.core.storage.factory import reset_session_pool_manager
+    from flowvane.core.storage.factory import reset_session_pool_manager
     from starlette.testclient import TestClient
     from apflow_demo.api.server import create_demo_app
     from apflow_demo.config.settings import settings

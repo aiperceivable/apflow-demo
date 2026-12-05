@@ -1,7 +1,7 @@
 """
 SQLAlchemy models for demo user and task storage
 
-Uses the same database as apflow (SQLite/PostgreSQL).
+Uses the same database as FlowVane (SQLite/PostgreSQL).
 """
 
 from sqlalchemy import Column, String, Integer, DateTime, JSON, Index, UniqueConstraint
@@ -9,9 +9,9 @@ from sqlalchemy.sql import func
 from sqlalchemy.orm import declarative_base
 from datetime import datetime, timezone
 
-# Use the same Base as apflow
-from apflow.core.storage.sqlalchemy.models import Base
-from apflow.core.storage.sqlalchemy.models import TaskModel as BaseTaskModel
+# Share FlowVane's declarative base.
+from flowvane.core.storage.sqlalchemy.models import Base
+from flowvane.core.storage.sqlalchemy.models import TaskModel as BaseTaskModel
 
 
 class DemoUser(Base):
@@ -62,7 +62,7 @@ class CustomTaskModel(BaseTaskModel):
     
     # Don't override __tablename__ - inherit from BaseTaskModel to use same table
     
-    # token_usage is inherited from apflow's TaskModel.
+    # token_usage is inherited from FlowVane's TaskModel.
     instance_id = Column(String(255), nullable=True, index=True, comment="Distributed service instance ID")
     
     # Configure mapper to use single-table inheritance

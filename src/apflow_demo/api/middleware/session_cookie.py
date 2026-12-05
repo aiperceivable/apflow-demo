@@ -3,7 +3,7 @@ Session cookie middleware with JWT token generation
 
 Sets demo JWT token cookie on first request for persistent user identification.
 Uses browser fingerprinting to generate stable user IDs, then creates JWT tokens
-that are compatible with apflow's JWT middleware.
+that are compatible with FlowVane's JWT middleware.
 """
 
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -12,7 +12,7 @@ from apflow_demo.utils.user_identification import get_or_create_user_id
 from apflow_demo.utils.jwt_utils import generate_demo_jwt_token, get_user_id_from_token
 from apflow_demo.config.settings import settings
 from apflow_demo.services.user_service import user_tracking_service
-from apflow.logger import get_logger
+from flowvane.logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -26,7 +26,7 @@ class SessionCookieMiddleware(BaseHTTPMiddleware):
     2. Creates JWT token with user_id in 'sub' claim
     3. Stores JWT token in cookie (authorization)
     
-    apflow's JWT middleware automatically reads from cookie, so no need to
+    FlowVane's JWT middleware automatically reads from cookie, so no need to
     modify Authorization header.
     
     Cookie properties:
@@ -47,7 +47,7 @@ class SessionCookieMiddleware(BaseHTTPMiddleware):
         Flow:
         1. Check if authorization cookie exists
         2. If not, generate user_id from browser fingerprint and create JWT token
-        3. Store JWT token in cookie (apflow's JWT middleware reads from cookie automatically)
+        3. Store JWT token in cookie (FlowVane's JWT middleware reads from cookie automatically)
         
         This middleware processes ALL requests, including /auth/auto-login endpoint.
         When webapp calls /auth/auto-login on startup, this middleware will:

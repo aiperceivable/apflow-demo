@@ -10,10 +10,12 @@ RUN apt-get update && apt-get install -y \
 # Copy project files needed for installation
 COPY pyproject.toml README.md ./
 COPY src/ ./src/
+COPY --from=flowvane pyproject.toml README.md LICENSE /tmp/flowvane/
+COPY --from=flowvane src/ /tmp/flowvane/src/
 
 # Install Python dependencies
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir .
+    pip install --no-cache-dir /tmp/flowvane .
 
 # Create non-root user
 RUN useradd -m -u 1000 appuser && \

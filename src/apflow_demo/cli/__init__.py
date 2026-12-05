@@ -2,10 +2,11 @@
 
 
 def main() -> None:
-    """Delegate to the apflow CLI after the demo model is registered."""
+    """Delegate to the FlowVane CLI after the demo model is registered."""
     import click
     from typer.main import get_command
-    from apflow.cli import cli, main as apflow_main
+
+    from flowvane.cli import cli, main as flowvane_main
     from apflow_demo.cli.users import users_app
 
     group = cli()
@@ -19,4 +20,4 @@ def main() -> None:
 
     group.add_command(serve)
 
-    apflow_main()
+    flowvane_main()

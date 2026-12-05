@@ -5,7 +5,7 @@ import pytest
 async def test_user_activity_and_statistics_use_configured_database(tmp_path, monkeypatch):
     from sqlalchemy import event
     from sqlalchemy.engine import Engine
-    from apflow.core.storage.factory import reset_session_pool_manager
+    from flowvane.core.storage.factory import reset_session_pool_manager
     from apflow_demo.services.user_service import UserTrackingService
 
     reset_session_pool_manager()

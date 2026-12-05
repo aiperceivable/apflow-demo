@@ -8,7 +8,7 @@ the custom TaskModel is used by both API server and CLI tools.
 
 from importlib import import_module
 from apflow_demo.storage.models import CustomTaskModel
-from apflow.logger import get_logger
+from flowvane.logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -16,14 +16,14 @@ logger = get_logger(__name__)
 def _register_custom_task_model():
     """Lazily import framework config and register CustomTaskModel.
 
-    Importing `apflow.core.config` at module import time can
+    Importing `flowvane.core.config` at module import time can
     trigger loading of the framework's SQLAlchemy models and create the
     default `TaskModel` mapping before our custom class is registered.
     Import `set_task_model_class` lazily to ensure registration happens
     before the framework config/module creates its mappings.
     """
     try:
-        cfg = import_module("apflow.core.config")
+        cfg = import_module("flowvane.core.config")
         set_task_model_class = getattr(cfg, "set_task_model_class", None)
         if callable(set_task_model_class):
             set_task_model_class(CustomTaskModel)

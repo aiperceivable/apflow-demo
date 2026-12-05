@@ -1,64 +1,54 @@
-> # ⚠️ ARCHIVED — not maintained, does not run against current apflow
+> # Archived hosted trial
 >
 > This repository is **archived** as of 2026-07-18 and is kept for reference only.
 >
-> **Why:** `apflow-demo` was a *hosted, anonymous public trial layer* for apflow
-> (rate limiting, per-user quota, browser-fingerprint identity, BYO-key). It is
-> pinned to **apflow 0.17.0**, while apflow is now **0.22.1** — a full
-> architecture generation ahead. apflow 0.22 removed the integration seams this
-> demo relied on (`apflow.api.a2a.server` tokens, `llm_key_context`, the typer
-> CLI-plugin API, route-class injection), so **this code no longer installs or
-> runs** without a rewrite-scale migration.
+> The hosted trial used apflow 0.17.0 for anonymous sessions, per-user quotas,
+> browser fingerprints and user-supplied API keys. Later apflow versions removed
+> the integration hooks the hosted trial used.
 >
 > **What to use instead:**
-> - **Learn / try apflow** → the apflow repo's own `examples/quickstart.py`,
->   `docs/getting-started/`, and `llms.txt`.
+> - **Learn / try FlowVane** → the [FlowVane repository](https://github.com/apstack/flowvane),
+>   its getting-started guides and examples.
 > - **Interactive UI** → [`apflow-webapp`](https://github.com/aiperceivable/apflow-webapp)
 >   (self-hosted, for trusted/authenticated users).
 >
 > **Why it's kept, not deleted:** the anonymous rate-limit / quota / BYO-key
 > machinery here is a ready-made blueprint if a hosted public SaaS trial is ever
-> revived — it should be **rebuilt against the then-current apflow**, not resurrected
-> from this 0.17-era code.
+> revived, rebuild it against the current FlowVane APIs.
 >
-> The code and documentation below describe a subsequent migration to apflow 0.24.1.
+> The local demo below uses FlowVane 0.25.0 with APCore Surfaces.
 > The repository remains archived; the legacy hosted trial described above is not restored.
 
 ---
 
 # apflow-demo
 
-A demo A2A server built on apflow 0.24.1 or later. It provides browser session cookies, user activity tracking and administrative user endpoints alongside apflow's native A2A capabilities.
+A demo A2A server built on FlowVane and APCore Surfaces. It adds browser sessions, user activity tracking and administrative user endpoints to the FlowVane A2A service.
 
 ## Requirements
 
 - Python 3.11 or newer
-- apflow 0.24.1 or newer
-- SQLite, or PostgreSQL with the apflow PostgreSQL dependencies
+- A sibling FlowVane 0.25.0 checkout at `../apflow` for local development
+- SQLite, or PostgreSQL with the FlowVane PostgreSQL dependencies
 
 ## Development
 
 ```bash
-python -m pip install -e '.[dev]'
+uv sync --locked --extra dev
 cp .env.example .env
 # Set APFLOW_JWT_SECRET to a unique random value before starting the server.
-python -m apflow_demo.main
+uv run --no-sync python -m apflow_demo.main
 ```
 
-If apflow 0.24.1 is not available in your package index and you have a local checkout at `../apflow`, install that checkout first:
+The demo lock uses the sibling checkout while FlowVane 0.25.0 is prepared locally. For a checkout at another path, install it and the demo into the same virtual environment with `python -m pip install '/path/to/flowvane[all]' -e '.[dev]'`.
 
-```bash
-python -m pip install -e '../apflow[all]'
-python -m pip install -e '.[dev]'
-```
-
-The server listens on port 8000 by default. Call `GET /auth/auto-login` to obtain an HTTP-only session cookie, then use the cookie or a signed Bearer token with the A2A API. The agent card at `/.well-known/agent-card.json` lists available SDK skills. For background execution, start the apflow dispatcher separately against the same database; task submission alone does not run a dispatcher.
+The server listens on port 8000 by default. Call `GET /auth/auto-login` to obtain an HTTP-only session cookie, then use the cookie or a signed Bearer token with the A2A API. The agent card at `/.well-known/agent-card.json` lists available SDK skills. For background execution, start the FlowVane dispatcher separately against the same database.
 
 ```bash
 apflow-demo dispatcher
 ```
 
-To run with Docker Compose, create `.env` first and then run `docker compose up --build`. The image installation requires apflow 0.24.1 to be available from the package index used during the build.
+To run with Docker Compose, create `.env` first and run `docker compose up --build`. The build reads FlowVane from `../apflow` by default. Set `FLOWVANE_CHECKOUT` to use a different checkout.
 
 ## Configuration
 
@@ -68,18 +58,18 @@ To run with Docker Compose, create `.env` first and then run `docker compose up 
 - `APFLOW_CORS_ORIGINS`: comma-separated allowed browser origins.
 - `APFLOW_DEMO_API_URL` and `APFLOW_DEMO_ADMIN_TOKEN`: optional API URL and Bearer token for user-management CLI commands; without an API URL, the CLI reads the local database.
 
-The service uses the same database as apflow. Existing DuckDB databases are not converted automatically: export or migrate the data separately before switching `DATABASE_URL` to SQLite or PostgreSQL. Database upgrades for existing apflow installations must follow apflow's migration guidance; creating missing tables does not migrate existing tables.
+The service uses the same database as FlowVane. Export or migrate existing DuckDB data before switching `DATABASE_URL` to SQLite or PostgreSQL. Follow the FlowVane migration guide when upgrading an existing database.
 
 ## Removed legacy features
 
 The old demo task quotas, request rate limiting, demo result fallback, per-request LLM-key handling, executor metadata endpoints and automatic example-task creation were removed because they do not match apflow 0.24.1's execution and A2A interfaces. Old `RATE_LIMIT_*`, `MAX_CONCURRENT_TASK_TREES*`, and `DEMO_MODE` settings no longer provide these features. In particular, setting `RATE_LIMIT_ENABLED=true` does **not** enable rate limiting. Configure any required limits in an appropriate gateway or other supported system before exposing the service.
 
-The old quota and demo-task tables, if present, are not deleted by this upgrade. The removed HTTP endpoints are `/api/quota/*`, `/api/demo/tasks/*`, and `/api/executors/metadata*`. Use the apflow A2A agent card to discover SDK capabilities instead.
+The old quota and demo-task tables, if present, are not deleted by this upgrade. The removed HTTP endpoints are `/api/quota/*`, `/api/demo/tasks/*`, and `/api/executors/metadata*`. Use the FlowVane A2A agent card to discover SDK capabilities.
 
 ## Tests
 
 ```bash
-python -m pytest
+uv run --locked --extra dev python -m pytest
 ```
 
 The tests should use an isolated database rather than production data. A2A integration tests create temporary SQLite databases.

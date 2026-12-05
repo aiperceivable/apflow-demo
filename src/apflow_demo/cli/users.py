@@ -17,7 +17,7 @@ from apflow_demo.services.user_service import user_tracking_service
 console = Console()
 
 # Create and register the command group using decorator
-# This automatically registers with apflow CLI without entry points
+# The demo CLI registers this command directly.
 
 
 class UsersApp(typer.Typer):
@@ -42,7 +42,7 @@ class UsersApp(typer.Typer):
         """
         Display user statistics for a given period
         
-        Example: apflow users stat day
+        Example: apflow-demo users stat day
         """
         valid_periods = ["all", "day", "week", "month", "year"]
         if period not in valid_periods:
@@ -170,7 +170,7 @@ class UsersApp(typer.Typer):
             if users_data is None:
                 from sqlalchemy import select
                 from sqlalchemy.sql import desc
-                from apflow.core.storage import create_pooled_session
+                from flowvane.core.storage import create_pooled_session
                 from apflow_demo.storage.models import DemoUser
                 from sqlalchemy.ext.asyncio import AsyncSession
 

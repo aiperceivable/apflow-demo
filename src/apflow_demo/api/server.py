@@ -1,9 +1,9 @@
 """
 Demo API server
 
-Wraps apflow's A2A API with demo-specific authentication and user routes.
+Wraps FlowVane's A2A API with demo-specific authentication and user routes.
 
-Uses apflow's registry and A2A adapter with demo-specific routes.
+Uses FlowVane's registry and A2A adapter with demo-specific routes.
 """
 
 import inspect
@@ -14,7 +14,7 @@ from starlette.routing import Route
 from starlette.requests import Request
 from apflow_demo.api.middleware.session_cookie import SessionCookieMiddleware
 from apflow_demo.config.settings import settings
-from apflow.logger import get_logger
+from flowvane.logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -70,7 +70,7 @@ def _create_custom_middleware() -> List:
     # Session cookie middleware (runs first, sets authorization cookie)
     # This enables browser fingerprinting + JWT token generation for user identification
     # Cookie: httponly=True, max_age=1 year, samesite=lax
-    # JWT token is added to Authorization header for apflow's JWT middleware
+    # JWT token is added to Authorization header for FlowVane's JWT middleware
     middleware.append(SessionCookieMiddleware)
     
     return middleware
@@ -78,12 +78,12 @@ def _create_custom_middleware() -> List:
 
 @asynccontextmanager
 async def _app_lifespan(app: Any) -> AsyncGenerator[None, None]:
-    """Initialize apflow and its A2A transport for the lifetime of the server."""
+    """Initialize FlowVane and its A2A transport for the lifetime of the server."""
     from apcore import Executor
-    from apcore_a2a import async_serve
-    from apcore_a2a.auth import JWTAuthenticator
-    from apflow.app import create_app
-    from apflow.bridge.protocol import PublicExecutor
+    from apcore_surfaces.a2a import async_serve
+    from apcore_surfaces.a2a.auth import JWTAuthenticator
+    from flowvane.app import create_app
+    from flowvane.bridge.protocol import PublicExecutor
 
     if os.getenv("RATE_LIMIT_ENABLED", "").lower() in ("1", "true", "yes"):
         logger.warning("RATE_LIMIT_ENABLED is obsolete; this service does not enforce request or task quotas")
@@ -125,7 +125,7 @@ class _A2AProxy:
 
 
 def create_demo_app() -> Any:
-    """Create the demo ASGI application using apflow's public A2A adapter."""
+    """Create the demo ASGI application using FlowVane's public A2A adapter."""
     from starlette.applications import Starlette
     from starlette.middleware import Middleware
     from starlette.routing import Mount

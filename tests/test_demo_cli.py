@@ -1,7 +1,7 @@
 from typer.testing import CliRunner
 
 
-def test_users_help_works_through_apflow_cli():
+def test_users_help_works_through_flowvane_cli():
     import subprocess
     import sys
 
@@ -22,14 +22,14 @@ def test_users_cli_lists_commands():
     assert "list" in result.stdout
 
 
-def test_demo_cli_registers_commands_with_apflow(monkeypatch):
+def test_demo_cli_registers_commands_with_flowvane(monkeypatch):
     import click
-    import apflow.cli
+    import flowvane.cli
     from apflow_demo.cli import main
 
     group = click.Group()
-    monkeypatch.setattr(apflow.cli, "cli", lambda: group)
-    monkeypatch.setattr(apflow.cli, "main", lambda: None)
+    monkeypatch.setattr(flowvane.cli, "cli", lambda: group)
+    monkeypatch.setattr(flowvane.cli, "main", lambda: None)
     main()
     assert {"users", "serve"} <= set(group.commands)
 

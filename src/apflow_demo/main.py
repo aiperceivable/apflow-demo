@@ -1,10 +1,9 @@
 """
 Main entry point for apflow-demo
 
-This is the demo application layer that extends apflow with
+This is the demo application layer that extends FlowVane with
 demo session and user management features.
 
-Follows the structure pattern from apflow/api/main.py for consistency.
 """
 
 import os
@@ -16,7 +15,7 @@ from pathlib import Path
 from typing import Any
 from apflow_demo.api.server import create_demo_app
 from apflow_demo.config.settings import settings
-from apflow.logger import get_logger
+from flowvane.logger import get_logger
 
 # Suppress specific warnings for cleaner output
 warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")

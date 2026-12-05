@@ -10,7 +10,7 @@ from sqlalchemy import select, func, text, inspect
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import Session
 
-from apflow.core.storage import create_pooled_session
+from flowvane.core.storage import create_pooled_session
 from apflow_demo.storage.models import DemoUser, Base
 
 logger = logging.getLogger(__name__)

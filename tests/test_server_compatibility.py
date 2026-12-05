@@ -41,7 +41,7 @@ def test_server_starts_and_serves_agent_card(tmp_path, monkeypatch):
                 "jsonrpc": "2.0", "id": "list-1", "method": "SendMessage",
                 "params": {"message": {
                     "messageId": "message-1", "role": "ROLE_USER", "parts": [{"data": {}}],
-                    "metadata": {"skillId": "apflow.task.list"},
+                    "metadata": {"skillId": "flowvane.task.list"},
                 }},
             },
         )
@@ -72,7 +72,7 @@ def test_legacy_rate_setting_does_not_restrict_sdk_modules(tmp_path, monkeypatch
             "jsonrpc": "2.0", "id": "submit-test", "method": "SendMessage",
             "params": {"message": {"messageId": "submit-test", "role": "ROLE_USER",
                       "parts": [{"data": {"task_id": "missing"}}],
-                      "metadata": {"skillId": "apflow.task.submit"}}},
+                      "metadata": {"skillId": "flowvane.task.submit"}}},
         })
         assert "not available with quota enforcement" not in response.text
 
@@ -109,7 +109,7 @@ def test_a2a_create_and_submit_task(tmp_path, monkeypatch):
                           "parts": [{"data": data}], "metadata": {"skillId": skill}}},
             })
 
-        created = send("apflow.task.create", {
+        created = send("flowvane.task.create", {
             "name": "compatibility test", "params": {"executor_id": "aggregate_results_executor"}
         }, "create")
         assert created.status_code == 200
@@ -121,7 +121,7 @@ def test_a2a_create_and_submit_task(tmp_path, monkeypatch):
                 CustomTaskModel.name == "compatibility test",
             )).scalar_one()
             task_id = task.id
-        submitted = send("apflow.task.submit", {"task_id": task_id}, "submit")
+        submitted = send("flowvane.task.submit", {"task_id": task_id}, "submit")
         assert submitted.status_code == 200
         assert "completed" in submitted.text.lower(), submitted.text
         with Session(engine) as session:
